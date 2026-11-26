@@ -7,21 +7,21 @@
 
 ## A full-screen page, not a small dialog
 
-Since 1.2, **Settings** fills the window. A sidebar on the left lists the pages,
-the active page is outlined with the accent colour, and each section is
-separated by a title and a rule. The **×** button in the top right closes
-settings. Content scrolls independently of the navigation.
+**Settings** fills the window. A sidebar on the left lists the pages, the
+active page is outlined with the accent colour, and each section is separated
+by a title and a rule. The **×** button in the top right closes settings.
+Content scrolls independently of the navigation.
 
 The pages are: **Appearance**, **In game**, **New games**, **Artwork**,
-**Stores & tools**, **Statistics**, **Disk space** and **About**. The
+**Saves**, **Stores & tools**, **Statistics**, **Disk** and **About**. The
 [Settings](Settings) page describes each one.
 
 ## Interface language
 
 **Appearance → Interface language** offers **Français**, **English**,
-**Español**, **Deutsch** and **Português**. The change is immediate: the whole
-interface is rebuilt with the new catalogue, without restarting Quark. The
-choice is stored in `settings.ui_language`.
+**Español**, **Deutsch**, **Português** and **Русский**. The change is
+immediate: the whole interface is rebuilt with the new catalogue, without
+restarting Quark. The choice is stored in `settings.ui_language`.
 
 This language is **separate** from `settings.language`, which asks the Steam API
 for descriptions in a given language. You can keep the interface in French and
@@ -57,24 +57,6 @@ game's own accent colour: it is still computed from its artwork.
 
 ![Appearance in English](https://raw.githubusercontent.com/Matheotaku4/Quark/main/docs/images/settings-en.png)
 
-## Random hero background
-
-**Appearance → Background → Random hero background** adds a blurred banner
-behind Home and Library.
-
-- Quark picks a banner from the library artwork.
-- The pick is made **once per session**: restarting Quark changes the image,
-  switching pages does not.
-- The **Blur** slider sets the radius from 2 to 30 px. The blur cache includes
-  the radius, so changing it does not reuse the previous render.
-- A dark veil is applied between the image and the content to keep text
-  readable; the bottom of the page is darker than the top.
-- If the library contains no artwork, no background is drawn: the theme keeps
-  its normal background.
-
-The background is decorative. It does not replace a game's banner or the library
-covers.
-
 ## Startup page
 
 **Appearance → Startup → Startup page**:
@@ -103,9 +85,10 @@ Named views, sorting and grouping are described in
 ## Notifications and tray icon
 
 The tray icon keeps Quark in the background: the close button hides the window in
-the icon instead of quitting. Desktop notifications can also announce the end of an
-installation, a save backup or a game session. These settings are in
-**Appearance** and **In game**.
+the icon instead of quitting. Left-click the icon to open Quark; right-click it
+to open the menu and close the application. Desktop notifications can also
+announce the end of an installation, a save backup or a game session. These
+settings are in **Appearance** and **In game**.
 
 On some environments without a notification area (some minimal Wayland
 compositors), the icon may not appear. Quark remains usable; quit with `Ctrl+Q`.
@@ -122,8 +105,7 @@ To return to the defaults without losing the library:
 
 1. **Settings → Appearance**.
 2. Choose **AMOLED**, **Home** and the **List** view.
-3. Disable the random hero background.
-4. If needed, set the language back to French.
+3. If needed, set the language back to French.
 
 There is no "reset everything" button that erases the library. A full reset would
 mean deleting `config.json`, which also deletes games, installations, views and
@@ -137,4 +119,4 @@ statistics. Prefer changing settings one at a time.
 
 ---
 
-[Home](Home) · [Settings](Settings) · [Library](Library-and-Views) · [Overlay](Overlay-and-Achievements)
+[Home](Home) · [Settings](Settings) · [Library](Library-and-Views) · [Achievements](Achievements)
